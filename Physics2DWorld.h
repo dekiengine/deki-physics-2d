@@ -37,7 +37,6 @@ struct Handle
     uint32_t index = 0xFFFFFFFFu;
     uint32_t generation = 0;
     bool operator==(const Handle& other) const { return index == other.index && generation == other.generation; }
-    bool operator!=(const Handle& other) const { return !(*this == other); }
 };
 using BodyHandle = Handle;
 using ShapeHandle = Handle;

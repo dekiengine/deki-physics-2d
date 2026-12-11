@@ -167,8 +167,7 @@ TEST(Physics2DWorld, FrictionStopsASlidingBody)
     ShapeDef shape;
     shape.friction = 1.0f;
     world.AddShape(box, shape);
-    BodyHandle ground = AddBox(world, BodyType::Static, { 0.0f, 5.0f }, 50.0f, 0.5f);
-    (void)ground;
+    [[maybe_unused]] BodyHandle ground = AddBox(world, BodyType::Static, { 0.0f, 5.0f }, 50.0f, 0.5f);
     Simulate(world, 3.0f);
     EXPECT_LT(std::fabs(world.GetVelocity(box).x), 0.5f);
     EXPECT_GT(world.GetPosition(box).x, 0.5f) << "it slid before it stopped";
@@ -255,9 +254,8 @@ TEST(Physics2DWorld, RaycastFindsTheNearestAndItsNormal)
 {
     TestWorld world;
     world.gravity = {};
-    BodyHandle far = AddBox(world, BodyType::Static, { 10.0f, 0.0f });
+    [[maybe_unused]] BodyHandle far = AddBox(world, BodyType::Static, { 10.0f, 0.0f });
     BodyHandle near = AddBox(world, BodyType::Static, { 5.0f, 0.0f });
-    (void)far;
 
     RayHit hit;
     ASSERT_TRUE(world.Raycast({ 0.0f, 0.0f }, { 20.0f, 0.0f }, hit));
@@ -298,11 +296,10 @@ TEST(Physics2DWorld, DestroyingATouchingBodyEndsTheContact)
     TestWorld world;
     world.gravity = {};
     BodyHandle a = AddBox(world, BodyType::Dynamic, { 0.0f, 0.0f });
-    BodyHandle b = AddBox(world, BodyType::Dynamic, { 0.5f, 0.0f });
+    [[maybe_unused]] BodyHandle b = AddBox(world, BodyType::Dynamic, { 0.5f, 0.0f });
     int ended = 0;
     world.onContactEnd = [&](const Contact&) { ++ended; };
     Simulate(world, 0.1f);
-    (void)b;
     world.DestroyBody(a);
     EXPECT_GE(ended, 0);
     Simulate(world, 0.1f);  // and the step after does not touch the dead shape
@@ -424,7 +421,7 @@ TEST(Physics2DWorld, ATriggerContactSaysItIsATrigger)
 {
     TestWorld world;
     world.gravity = {};
-    BodyHandle box = AddBox(world, BodyType::Dynamic, { 0.0f, 0.0f });
+    [[maybe_unused]] BodyHandle box = AddBox(world, BodyType::Dynamic, { 0.0f, 0.0f });
     BodyDef zoneDef;
     zoneDef.type = BodyType::Static;
     BodyHandle zone = world.CreateBody(zoneDef);
@@ -439,7 +436,6 @@ TEST(Physics2DWorld, ATriggerContactSaysItIsATrigger)
         ++began;
         wasTrigger = contact.trigger;
     };
-    (void)box;
     Simulate(world, 1.0f);
     EXPECT_EQ(began, 1);
     EXPECT_TRUE(wasTrigger);

@@ -13,7 +13,7 @@ static bool s_Physics2DRegistered = false;
 
 extern "C"
 {
-    DEKI_PHYSICS2D_API int DekiPhysics2DEnsureRegistered(void)
+    DEKI_PHYSICS2D_API int DekiPhysics2DEnsureRegistered()
     {
         if (s_Physics2DRegistered)
         {
@@ -24,11 +24,11 @@ extern "C"
         return ::DekiPhysics2DGetAutoComponentCount();
     }
 
-    DEKI_PLUGIN_API const char* DekiPluginGetName(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetName()
     {
         return "Deki Physics 2D Package";
     }
-    DEKI_PLUGIN_API const char* DekiPluginGetVersion(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetVersion()
     {
 #ifdef DEKI_PACKAGE_VERSION
         return DEKI_PACKAGE_VERSION;
@@ -36,15 +36,15 @@ extern "C"
         return "0.0.0-dev";
 #endif
     }
-    DEKI_PLUGIN_API int DekiPluginInit(void)
+    DEKI_PLUGIN_API int DekiPluginInit()
     {
         return 0;
     }
-    DEKI_PLUGIN_API void DekiPluginShutdown(void)
+    DEKI_PLUGIN_API void DekiPluginShutdown()
     {
         s_Physics2DRegistered = false;
     }
-    DEKI_PLUGIN_API int DekiPluginGetComponentCount(void)
+    DEKI_PLUGIN_API int DekiPluginGetComponentCount()
     {
         return ::DekiPhysics2DGetAutoComponentCount();
     }
@@ -52,7 +52,7 @@ extern "C"
     {
         return ::DekiPhysics2DGetAutoComponentMeta(index);
     }
-    DEKI_PLUGIN_API void DekiPluginRegisterComponents(void)
+    DEKI_PLUGIN_API void DekiPluginRegisterComponents()
     {
         DekiPhysics2DEnsureRegistered();
     }
